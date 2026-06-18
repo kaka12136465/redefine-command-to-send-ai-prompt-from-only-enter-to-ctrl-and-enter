@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Ctrl+Enter で送信",
+  "version": "1.0",
+  "description": "Claude / ChatGPT / Gemini で Enter を改行に、Ctrl+Enter を送信に変更します。",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
